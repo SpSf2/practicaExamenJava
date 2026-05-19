@@ -15,7 +15,7 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class App {
+public class AppExceptions {
     public static void main(String[] args) {
     	
     	System.out.println("**********           GESTION DE MATRICULAS EN UNA UNIVERSIDAD FICTICIA          **********\n");
@@ -635,6 +635,66 @@ public class App {
                 listaEstudiantes.forEach(estudiante -> System.out.println("    " + estudiante));
             });
         });
+        
+        System.out.println("\nPRUEBA DE EXCEPCIONES EN PERSONA");
+        System.out.println("--------------------------------------------------");
+
+        Persona personaPrueba = new Persona();
+
+        try {
+            personaPrueba.setNombre("   ");
+            System.out.println("Nombre asignado correctamente");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Se produjo una excepción: " + e.getMessage());
+        } finally {
+            System.out.println("Fin de la prueba de Persona");
+        }
+    /*/////////////////////////////////////////////////////////////////////    */
+        
+        System.out.println("\nPRUEBA DE EXCEPCIONES EN ESTUDIANTE");
+        System.out.println("--------------------------------------------------");
+
+        Estudiante estudiantePrueba = new Estudiante();
+
+        try {
+            estudiantePrueba.setTotalAsignaturasMatriculadas(-2);
+            System.out.println("Asignaturas asignadas correctamente");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Se produjo una excepción: " + e.getMessage());
+        } finally {
+            System.out.println("Fin de la prueba de Estudiante");
+        }
+        
+        /*****************************************************************************************/
+        
+        System.out.println("\nPRUEBA DE EXCEPCIONES EN PROFESOR");
+        System.out.println("--------------------------------------------------");
+
+        Profesor profesorPrueba = new Profesor();
+
+        try {
+            profesorPrueba.setSalario(new BigDecimal("-100"));
+            System.out.println("Salario asignado correctamente");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Se produjo una excepción: " + e.getMessage());
+        } finally {
+            System.out.println("Fin de la prueba de Profesor");
+        }
+        /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+        
+        System.out.println("\nPRUEBA VÁLIDA EN PERSONA");
+        System.out.println("--------------------------------------------------");
+
+        Persona personaValida = new Persona();
+
+        try {
+            personaValida.setNombre("Carlos");
+            System.out.println("Nombre asignado correctamente: " + personaValida.getNombre());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Se produjo una excepción: " + e.getMessage());
+        } finally {
+            System.out.println("Fin de la prueba válida de Persona");
+        }
         
         
         

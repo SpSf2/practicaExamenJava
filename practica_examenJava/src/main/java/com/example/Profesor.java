@@ -20,6 +20,16 @@ public class Profesor extends Persona implements Comparable<Profesor> {
     private LocalDate fechaInicioFacultad;
     private BigDecimal salario;
 
+    public void setSalario(BigDecimal salario) {
+        if (salario == null) {
+            throw new IllegalArgumentException("El salario no puede ser nulo");
+        }
+        if (salario.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("El salario debe ser mayor que cero");
+        }
+        this.salario = salario;
+    }
+    
     @Override
     public int compareTo(Profesor otro) {
         int comparacionSalario = this.salario.compareTo(otro.salario);

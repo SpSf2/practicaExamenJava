@@ -13,18 +13,24 @@ import lombok.experimental.SuperBuilder;
 @Data
 @SuperBuilder
 @EqualsAndHashCode(callSuper = true)
-
 public class Estudiante extends Persona implements Comparable<Estudiante> {
 
     private String nombreFacultad;
     private int totalAsignaturasMatriculadas;
     private LocalDate fechaAltaFacultad;
 
+    public void setTotalAsignaturasMatriculadas(int totalAsignaturasMatriculadas) {
+        if (totalAsignaturasMatriculadas < 0) {
+            throw new IllegalArgumentException("El total de asignaturas no puede ser negativo");
+        }
+        this.totalAsignaturasMatriculadas = totalAsignaturasMatriculadas;
+    }
+
     @Override
     public int compareTo(Estudiante otro) {
         return Integer.compare(this.totalAsignaturasMatriculadas, otro.totalAsignaturasMatriculadas);
     }
-    
+
     @Override
     public String toString() {
         return getNombre() + " " + getPrimerApellido() + " " + getSegundoApellido()
